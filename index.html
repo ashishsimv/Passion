@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still Choosing You 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #ffeef4 0%, #ffe0eb 50%, #ffd4e5 100%);
+  color: #4a2c3a;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Petals */
+.petal-container,
+.sparkle-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sparkle-container {
+  z-index: 5;
+}
+
+.rose {
+  position: absolute;
+  width: 18px;
+  height: 22px;
+  background: radial-gradient(circle at 30% 30%, #ff6b8a, #ff4d6d);
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0.7;
+  animation: fall linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(255, 77, 109, 0.3));
+}
+
+.blossom {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 30% 30%, #ffd7e5, #ffb3cc);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: drift linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(255, 179, 204, 0.3));
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes drift {
+  from { transform: translateY(-10vh) translateX(0); }
+  to { transform: translateY(110vh) translateX(50px); }
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 182, 193, 0.6);
+  animation: sparkleMove 2.5s ease-out forwards;
+  opacity: 0.9;
+}
+
+@keyframes sparkleMove {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100px) scale(0.2); opacity: 0; }
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 2.5em;
+  margin: 0;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.header p {
+  font-size: 1.1em;
+  color: #8b5e6f;
+  margin: 10px 0 0 0;
+  font-style: italic;
+}
+
+/* Chat Container */
+.chat-container {
+  max-width: 650px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(255, 77, 109, 0.15);
+}
+
+.chat {
+  margin-bottom: 20px;
+}
+
+.message {
+  margin: 18px 0;
+  padding: 16px 22px;
+  border-radius: 22px;
+  max-width: 85%;
+  animation: slideIn 0.4s ease;
+  line-height: 1.6;
+  font-size: 1.05em;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bot {
+  background: linear-gradient(135deg, #ffffff, #fff5f8);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 182, 193, 0.3);
+  margin-right: auto;
+}
+
+.user {
+  background: linear-gradient(135deg, #ff8fab, #ff6b8a);
+  margin-left: auto;
+  text-align: right;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Buttons */
+.button-group {
+  margin: 25px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+button {
+  padding: 14px 28px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #ff8fab, #ff6b8a);
+  color: white;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 138, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.back-btn {
+  background: linear-gradient(135deg, #a8a8a8, #8c8c8c);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Progress indicator */
+.progress {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 0.9em;
+  color: #8b5e6f;
+}
+
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d4a5b5;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: linear-gradient(135deg, #ff8fab, #ff6b8a);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(255, 107, 138, 0.5);
+}
+
+/* Special effects */
+body.blush {
+  background: linear-gradient(135deg, #ff9bb5, #ffaec4, #ffc2d4);
+  transition: background 1s ease;
+}
+
+body.deep-blush {
+  background: linear-gradient(135deg, #d81b60, #e91e63, #f06292);
+  transition: background 1s ease;
+}
+
+body.deep-blush .chat-container {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.shimmer {
+  font-size: 1.3em;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff1744, #d50000, #ff1744, #d50000, #ff1744);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: transform 0.3s ease;
+}
+
+.shimmer:hover {
+  transform: scale(1.05);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 2em; }
+  .chat-container { padding: 20px; }
+  .message { font-size: 1em; }
+  button { padding: 12px 20px; font-size: 0.95em; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="petal-container" id="petals"></div>
+<div class="sparkle-container" id="sparkles"></div>
+
+<div class="header">
+  <h1>💖 Still Choosing You 💖</h1>
+  <p>Let me remind you why...</p>
+</div>
+
+<div class="chat-container">
+  <div class="progress">
+    <div>Question <span id="currentQ">1</span> of 6</div>
+    <div class="progress-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  
+  <div class="chat" id="chat"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  /* ================= SOFT MUSIC ================= */
+  let audioContext = null;
+  let musicStarted = false;
+
+  function startMusic() {
+    if (musicStarted) return;
+    
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const masterGain = audioContext.createGain();
+    masterGain.gain.value = 0.12;
+    masterGain.connect(audioContext.destination);
+
+    // Romantic chord progression
+    const chords = [
+      [261.63, 329.63, 392.00], // C major
+      [293.66, 369.99, 440.00], // D minor
+      [329.63, 415.30, 493.88], // E minor
+      [349.23, 440.00, 523.25], // F major
+    ];
+
+    let chordIndex = 0;
+
+    function playChord() {
+      const currentChord = chords[chordIndex];
+      const now = audioContext.currentTime;
+
+      currentChord.forEach(freq => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.15, now + 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 2.5);
+        
+        osc.connect(gain);
+        gain.connect(masterGain);
+        
+        osc.start(now);
+        osc.stop(now + 2.5);
+      });
+
+      chordIndex = (chordIndex + 1) % chords.length;
+      setTimeout(playChord, 2000);
+    }
+
+    audioContext.resume().then(() => {
+      playChord();
+      musicStarted = true;
+    });
+  }
+
+  // Start music on first interaction
+  document.body.addEventListener('click', startMusic, { once: true });
+
+  /* ================= PETALS ================= */
+  const petalContainer = document.getElementById("petals");
+
+  function createPetal(type) {
+    const p = document.createElement("div");
+    p.className = type;
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (10 + Math.random() * 10) + "s";
+    p.style.opacity = Math.random() * 0.7;
+    petalContainer.appendChild(p);
+    setTimeout(() => p.remove(), 20000);
+  }
+
+  setInterval(() => {
+    createPetal("rose");
+    createPetal("blossom");
+  }, 500);
+
+  /* ================= SPARKLES ================= */
+  const sparkleContainer = document.getElementById("sparkles");
+
+  function createSparkles(count = 40) {
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = (50 + Math.random() * 30) + "vh";
+      s.style.animationDuration = (1.5 + Math.random() * 2) + "s";
+      s.style.animationDelay = (Math.random() * 0.5) + "s";
+      sparkleContainer.appendChild(s);
+      setTimeout(() => s.remove(), 3000);
+    }
+  }
+
+  /* ================= CHAT ENGINE ================= */
+  const chat = document.getElementById("chat");
+  let stage = 0; // Start at beginning
+  let history = []; // No previous stages
+  let profile = {
+    core: "",
+    trait: "",
+    reaction: "",
+    touch: "",
+    thought: "",
+    feeling: ""
+  };
+  let intensity = 1; // Start fresh
+
+  function scroll() {
+    setTimeout(() => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }, 100);
+  }
+
+  function updateProgress() {
+    document.getElementById("currentQ").innerText = stage + 1;
+    const dots = document.querySelectorAll(".dot");
+    dots.forEach((dot, i) => {
+      if (i <= stage) {
+        dot.classList.add("active");
+      } else {
+        dot.classList.remove("active");
+      }
+    });
+  }
+
+  function resetChat() {
+    chat.innerHTML = "";
+    document.body.classList.remove("blush", "deep-blush");
+  }
+
+  function msg(text, sender = "bot") {
+    const d = document.createElement("div");
+    d.className = "message " + sender;
+    d.innerHTML = text;
+    chat.appendChild(d);
+    scroll();
+  }
+
+  function choices(arr, key) {
+    const container = document.createElement("div");
+    container.className = "button-group";
+    
+    arr.forEach(o => {
+      const b = document.createElement("button");
+      b.innerText = o.text;
+      b.onclick = () => {
+        profile[key] = o.text;
+        intensity += o.intensity || 0;
+        history.push(stage);
+        stage++;
+        msg(o.text, "user");
+        setTimeout(() => {
+          msg(o.compliment);
+          setTimeout(renderStage, 1000);
+        }, 500);
+      };
+      container.appendChild(b);
+    });
+
+    if (stage > 0) {
+      const back = document.createElement("button");
+      back.innerText = "← Go Back";
+      back.className = "back-btn";
+      back.onclick = () => {
+        stage = history.pop();
+        renderStage();
+      };
+      container.appendChild(back);
+    }
+
+    chat.appendChild(container);
+    scroll();
+  }
+
+  function renderStage() {
+    resetChat();
+    updateProgress();
+
+    if (stage === 0) {
+      msg("I've been thinking about us… 💭");
+      setTimeout(() => {
+        msg("What do you think keeps love alive? 💕");
+        choices([
+          { text: "Consistency", compliment: "You're steady. That's powerful. 💪✨", intensity: 0 },
+          { text: "Playfulness", compliment: "You like tension… I see you. 🔥💫", intensity: 1 },
+          { text: "Passion", compliment: "You're not subtle. I like that. 🔥❤️", intensity: 2 }
+        ], "core");
+      }, 800);
+    }
+
+    else if (stage === 1) {
+      // Show previous conversation
+      msg("I've been thinking about us… 💭");
+      msg("What do you think keeps love alive? 💕");
+      msg(profile.core, "user");
+      const coreCompliments = {
+        "Consistency": "You're steady. That's powerful. 💪✨",
+        "Playfulness": "You like tension… I see you. 🔥💫",
+        "Passion": "You're not subtle. I like that. 🔥❤️"
+      };
+      msg(coreCompliments[profile.core]);
+      
+      setTimeout(() => {
+        msg("What part of you is impossible to ignore? 👀");
+        choices([
+          { text: "My smile", compliment: "It distracts me more than you know. 😊✨", intensity: 0 },
+          { text: "My confidence", compliment: "You walk differently. I notice everything. 👀🔥", intensity: 1 },
+          { text: "My presence", compliment: "When you're near… I feel it everywhere. 💫⚡", intensity: 2 }
+        ], "trait");
+      }, 800);
+    }
+
+    else if (stage === 2) {
+      msg("I've been thinking about us… 💭");
+      msg("What do you think keeps love alive? 💕");
+      msg(profile.core, "user");
+      const coreCompliments = {
+        "Consistency": "You're steady. That's powerful. 💪✨",
+        "Playfulness": "You like tension… I see you. 🔥💫",
+        "Passion": "You're not subtle. I like that. 🔥❤️"
+      };
+      msg(coreCompliments[profile.core]);
+      msg("What part of you is impossible to ignore? 👀");
+      msg(profile.trait, "user");
+      const traitCompliments = {
+        "My smile": "It distracts me more than you know. 😊✨",
+        "My confidence": "You walk differently. I notice everything. 👀🔥",
+        "My presence": "When you're near… I feel it everywhere. 💫⚡"
+      };
+      msg(traitCompliments[profile.trait]);
+      
+      setTimeout(() => {
+        msg("If I leaned closer right now… what would you do? 🔥✨");
+        choices([
+          { text: "Blush and smile", compliment: "Cute. But I see through that. 😊🌸", intensity: 0 },
+          { text: "Hold eye contact", compliment: "Bold. I like playing with fire. 🔥👁️", intensity: 2 },
+          { text: "Lean in closer", compliment: "Dangerous choice… I'm tempted. 😈💕", intensity: 3 }
+        ], "reaction");
+      }, 800);
+    }
+
+    else if (stage === 3) {
+      msg("I've been thinking about us… 💭");
+      msg("What do you think keeps love alive? 💕");
+      msg(profile.core, "user");
+      const coreCompliments = {
+        "Consistency": "You're steady. That's powerful. 💪✨",
+        "Playfulness": "You like tension… I see you. 🔥💫",
+        "Passion": "You're not subtle. I like that. 🔥❤️"
+      };
+      msg(coreCompliments[profile.core]);
+      msg("What part of you is impossible to ignore? 👀");
+      msg(profile.trait, "user");
+      const traitCompliments = {
+        "My smile": "It distracts me more than you know. 😊✨",
+        "My confidence": "You walk differently. I notice everything. 👀🔥",
+        "My presence": "When you're near… I feel it everywhere. 💫⚡"
+      };
+      msg(traitCompliments[profile.trait]);
+      msg("If I leaned closer right now… what would you do? 🔥🤗");
+      msg(profile.reaction, "user");
+      const reactionCompliments = {
+        "Blush and smile": "Cute. But I see through that. 😊🌸",
+        "Hold eye contact": "Bold. I like playing with fire. 🔥👁️",
+        "Lean in closer": "Dangerous choice… I'm tempted. 😈💕"
+      };
+      msg(reactionCompliments[profile.reaction]);
+      
+      setTimeout(() => {
+        msg("What's your favorite way to be touched? 💫");
+        choices([
+          { text: "Gentle caresses", compliment: "Soft and sweet… I can do that. 🌸💕", intensity: 0 },
+          { text: "Firm and confident", compliment: "You want to feel my strength. Noted. 💪🔥", intensity: 2 },
+          { text: "Unpredictable", compliment: "You want to be kept guessing… I'm good at that. 😈✨", intensity: 3 }
+        ], "touch");
+      }, 800);
+    }
+
+    else if (stage === 4) {
+      msg("I've been thinking about us… 💭");
+      msg("What do you think keeps love alive? 💕");
+      msg(profile.core, "user");
+      const coreCompliments = {
+        "Consistency": "You're steady. That's powerful. 💪✨",
+        "Playfulness": "You like tension… I see you. 🔥💫",
+        "Passion": "You're not subtle. I like that. 🔥❤️"
+      };
+      msg(coreCompliments[profile.core]);
+      msg("What part of you is impossible to ignore? 👀");
+      msg(profile.trait, "user");
+      const traitCompliments = {
+        "My smile": "It distracts me more than you know. 😊✨",
+        "My confidence": "You walk differently. I notice everything. 👀🔥",
+        "My presence": "When you're near… I feel it everywhere. 💫⚡"
+      };
+      msg(traitCompliments[profile.trait]);
+      msg("If I leaned closer right now… what would you do? 🔥🤗");
+      msg(profile.reaction, "user");
+      const reactionCompliments = {
+        "Blush and smile": "Cute. But I see through that. 😊🌸",
+        "Hold eye contact": "Bold. I like playing with fire. 🔥👁️",
+        "Lean in closer": "Dangerous choice… I'm tempted. 😈💕"
+      };
+      msg(reactionCompliments[profile.reaction]);
+      msg("What's your favorite way to be touched? 🫦💫");
+      msg(profile.touch, "user");
+      const touchCompliments = {
+        "Gentle caresses": "Soft and sweet… I can do that. 🌸💕",
+        "Firm and confident": "You want to feel my strength. Noted. 💪🔥",
+        "Unpredictable": "You want to be kept guessing… I'm good at that. 😈✨"
+      };
+      msg(touchCompliments[profile.touch]);
+      
+      setTimeout(() => {
+        msg("When we're alone… what's running through your mind? 🌙💭");
+        choices([
+          { text: "How safe I feel", compliment: "You trust me. That means everything. 🤗💕", intensity: 0 },
+          { text: "How much I want you", compliment: "The feeling is very mutual. 🔥🔥", intensity: 2 },
+          { text: "What happens next", compliment: "Patience… good things come to those who wait. 😈⏳", intensity: 3 }
+        ], "thought");
+      }, 800);
+    }
+
+    else if (stage === 5) {
+      msg("I've been thinking about us… 💭");
+      msg("What do you think keeps love alive? 💕");
+      msg(profile.core, "user");
+      const coreCompliments = {
+        "Consistency": "You're steady. That's powerful. 💪✨",
+        "Playfulness": "You like tension… I see you. 🔥💫",
+        "Passion": "You're not subtle. I like that. 🔥❤️"
+      };
+      msg(coreCompliments[profile.core]);
+      msg("What part of you is impossible to ignore? 👀");
+      msg(profile.trait, "user");
+      const traitCompliments = {
+        "My smile": "It distracts me more than you know. 😊✨",
+        "My confidence": "You walk differently. I notice everything. 👀🔥",
+        "My presence": "When you're near… I feel it everywhere. 💫⚡"
+      };
+      msg(traitCompliments[profile.trait]);
+      msg("If I leaned closer right now… what would you do? 🔥🤗");
+      msg(profile.reaction, "user");
+      const reactionCompliments = {
+        "Blush and smile": "Cute. But I see through that. 😊🌸",
+        "Hold eye contact": "Bold. I like playing with fire. 🔥👁️",
+        "Lean in closer": "Dangerous choice… I'm tempted. 😈💕"
+      };
+      msg(reactionCompliments[profile.reaction]);
+      msg("What's your favorite way to be touched? 🫦💫");
+      msg(profile.touch, "user");
+      const touchCompliments = {
+        "Gentle caresses": "Soft and sweet… I can do that. 🌸💕",
+        "Firm and confident": "You want to feel my strength. Noted. 💪🔥",
+        "Unpredictable": "You want to be kept guessing… I'm good at that. 😈✨"
+      };
+      msg(touchCompliments[profile.touch]);
+      msg("When we're alone… what's running through your mind? 🌙💭");
+      msg(profile.thought, "user");
+      const thoughtCompliments = {
+        "How safe I feel": "You trust me. That means everything. 🤗💕",
+        "How much I want you": "The feeling is very mutual. 🔥🔥",
+        "What happens next": "Patience… good things come to those who wait. 😈⏳"
+      };
+      msg(thoughtCompliments[profile.thought]);
+      
+      setTimeout(() => {
+        msg("How do you want to feel with me? 💖✨");
+        choices([
+          { text: "Cherished", compliment: "You are. Every single day. 🌹💕", intensity: 0 },
+          { text: "Desired", compliment: "You already are. Completely. 🔥😍", intensity: 2 },
+          { text: "Obsessed over", compliment: "Careful what you wish for… 😈💖", intensity: 4 }
+        ], "feeling");
+      }, 800);
+    }
+
+    else if (stage === 6) {
+      showFinal();
+    }
+  }
+
+  function showFinal() {
+    document.body.classList.add("blush");
+    createSparkles(80);
+
+    setTimeout(() => {
+      let text = intensity >= 6 ?
+        `I don't just choose you. 💕<br><br>
+Your ${profile.trait.toLowerCase()} drives me crazy. 🔥<br>
+The way you ${profile.reaction.toLowerCase()}... unforgettable. 😈<br>
+When you think about ${profile.thought.toLowerCase()}... I'm thinking it too. 💭<br><br>
+Someday, I'll grab you close and never let go.<br>
+<strong>I want you. All of you.</strong> 🔥✨` :
+        intensity >= 4 ?
+        `You have no idea what you do to me. 🔥💕<br><br>
+Your ${profile.trait.toLowerCase()}... it lingers in my mind. 💭✨<br>
+I want you to feel <strong>${profile.feeling.toLowerCase()}</strong>.<br><br>
+I'll hug you tight someday and show you exactly how I feel. 🤗💖` :
+        `I still choose you. 💕<br><br>
+Every time I see your ${profile.trait.toLowerCase()}, I'm reminded why. 😊✨<br>
+You deserve to feel <strong>${profile.feeling.toLowerCase()}</strong>.<br><br>
+And someday, I'll hold you and make sure you do. 🌹💖`;
+
+      const f = document.createElement("div");
+      f.className = "message bot shimmer";
+      f.innerHTML = text;
+      f.onclick = secret;
+      chat.appendChild(f);
+      scroll();
+
+      setTimeout(() => {
+        msg("(Click the message above if you dare... 😉🔥)");
+      }, 1500);
+    }, 1000);
+  }
+
+  function secret() {
+    document.body.classList.remove("blush");
+    document.body.classList.add("deep-blush");
+    createSparkles(120);
+    
+    setTimeout(() => {
+      msg("Come closer... 👀💕");
+    }, 300);
+    
+    setTimeout(() => {
+      msg("Someday, I'll grab you and pull you close... 😈🔥");
+    }, 1500);
+    
+    setTimeout(() => {
+      msg("I'll hug you so tight you'll feel everything I've been holding back... 🤗✨");
+    }, 2800);
+    
+    setTimeout(() => {
+      msg("But for now... I'm not done with you yet. 💕🔥");
+    }, 4200);
+    
+    setTimeout(() => {
+      msg("The question is... are you ready for someday? 🔥💖");
+    }, 5500);
+    
+    scroll();
+  }
+
+  // Start the experience
+  renderStage();
+});
+</script>
+
+</body>
+</html>
